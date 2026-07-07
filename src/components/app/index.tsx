@@ -16,7 +16,8 @@ import {
   pubTitle,
   pubVenue,
   divider,
-} from "./style.css";
+} from "./styles.css";
+import { Skills } from "@/components/skills";
 
 export const App = () => {
   const containerRef = useRef<HTMLElement>(null);
@@ -110,6 +111,7 @@ export const App = () => {
           </li>
         </ul>
       </section>
+      <Skills />
     </main>
     </>
   );
