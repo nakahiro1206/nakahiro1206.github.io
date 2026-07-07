@@ -12,12 +12,14 @@ import {
   entryList,
   entryTitle,
   entryMeta,
-  pubItem,
-  pubTitle,
-  pubVenue,
   divider,
+  socialLinks,
+  socialLink,
 } from "./styles.css";
 import { Skills } from "@/components/skills";
+import GithubOriginal from "@devicon/react/github/original";
+import LinkedinOriginal from "@devicon/react/linkedin/plain";
+import { Publications } from "@/components/publications";
 
 export const App = () => {
   const containerRef = useRef<HTMLElement>(null);
@@ -58,6 +60,26 @@ export const App = () => {
       <header className={header} data-animate="header">
         <h1 className={name}>Hiroki Nakano</h1>
         <p className={subtitle}>HCI Researcher · University of Tokyo</p>
+        <div className={socialLinks}>
+          <a
+            className={socialLink}
+            href="https://github.com/nakahiro1206"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <GithubOriginal size="20px" />
+          </a>
+          <a
+            className={socialLink}
+            href="https://www.linkedin.com/in/nakano-hiroki-749322361"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <LinkedinOriginal size="20px" />
+          </a>
+        </div>
       </header>
 
       <hr className={divider} data-animate="divider" />
@@ -90,27 +112,7 @@ export const App = () => {
           </li>
         </ul>
       </section>
-
-      <section className={section} data-animate="section">
-        <p className={sectionLabel}>Publications</p>
-        <ul className={entryList}>
-          <li className={pubItem}>
-            <p className={pubTitle}>
-              <a
-                href="https://dl.acm.org/doi/abs/10.1145/3742413.3789076"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Understanding Reader Perception Shifts upon Disclosure of AI Authorship
-              </a>
-            </p>
-            <p className={pubVenue}>
-              IUI '26 — Proceedings of the 31st International Conference on
-              Intelligent User Interfaces
-            </p>
-          </li>
-        </ul>
-      </section>
+      <Publications />
       <Skills />
     </main>
     </>

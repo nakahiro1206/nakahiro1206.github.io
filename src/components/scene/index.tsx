@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, MeshTransmissionMaterial, Environment } from "@react-three/drei";
 import * as THREE from "three";
+import { sceneWrapper } from "./styles.css";
 
 function GlassIcosahedron() {
   const meshRef = useRef<THREE.Mesh>(null);
@@ -45,18 +46,7 @@ function GlassIcosahedron() {
 
 export const Scene = () => {
   return (
-    <div
-      style={{
-        position: "fixed",
-        top: 0,
-        right: 0,
-        width: "55vw",
-        height: "90vh",
-        zIndex: 0,
-        pointerEvents: "none",
-        opacity: 0.85,
-      }}
-    >
+    <div className={sceneWrapper}>
       <Canvas
         camera={{ position: [0, 0, 5], fov: 45 }}
         gl={{ alpha: true, antialias: true }}

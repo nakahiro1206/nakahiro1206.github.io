@@ -63,25 +63,26 @@ export const entryMeta = style({
   color: "#777777",
 });
 
-export const pubItem = style({
-  borderLeft: "2px solid #eeeeee",
-  paddingLeft: "16px",
-});
-
-export const pubTitle = style({
-  fontSize: "15px",
-  fontWeight: 500,
-  lineHeight: 1.5,
-  marginBottom: "4px",
-});
-
-export const pubVenue = style({
-  fontSize: "13px",
-  color: "#777777",
-});
-
 export const divider = style({
   border: "none",
   borderTop: "1px solid #eeeeee",
   marginBottom: "48px",
+});
+
+export const socialLinks = style({
+  display: "flex",
+  gap: "12px",
+  marginTop: "12px",
+});
+
+export const socialLink = style({
+  display: "flex",
+  alignItems: "center",
+  textDecoration: "none",
+  color: "#555555",
+  opacity: 1,
+  transition: "opacity 0.2s",
+  ":hover": {
+    opacity: 0.6,
+  },
 });
