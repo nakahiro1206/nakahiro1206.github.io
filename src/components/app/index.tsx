@@ -1,0 +1,116 @@
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { Scene } from "../scene";
+import {
+  page,
+  header,
+  name,
+  subtitle,
+  section,
+  sectionLabel,
+  bodyText,
+  entryList,
+  entryTitle,
+  entryMeta,
+  pubItem,
+  pubTitle,
+  pubVenue,
+  divider,
+} from "./style.css";
+
+export const App = () => {
+  const containerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      tl.from("[data-animate='header']", {
+        opacity: 0,
+        y: 20,
+        duration: 0.7,
+      })
+        .from(
+          "[data-animate='divider']",
+          { opacity: 0, duration: 0.4 },
+          "-=0.2"
+        )
+        .from(
+          "[data-animate='section']",
+          {
+            opacity: 0,
+            y: 16,
+            duration: 0.5,
+            stagger: 0.12,
+          },
+          "-=0.1"
+        );
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <>
+      <Scene />
+      <main className={page} ref={containerRef}>
+      <header className={header} data-animate="header">
+        <h1 className={name}>Hiroki Nakano</h1>
+        <p className={subtitle}>HCI Researcher · University of Tokyo</p>
+      </header>
+
+      <hr className={divider} data-animate="divider" />
+
+      <section className={section} data-animate="section">
+        <p className={sectionLabel}>About</p>
+        <p className={bodyText}>
+          I am a master's student in Computer Science at the University of Tokyo.
+          My research focuses on AI-mediated communication — how AI systems shape,
+          alter, and mediate the way people communicate and perceive each other.
+        </p>
+      </section>
+
+      <section className={section} data-animate="section">
+        <p className={sectionLabel}>Experience</p>
+        <ul className={entryList}>
+          <li>
+            <p className={entryTitle}>Research Intern — Omron Sinic X</p>
+            <p className={entryMeta}>Apr 2026 – Present</p>
+          </li>
+        </ul>
+      </section>
+
+      <section className={section} data-animate="section">
+        <p className={sectionLabel}>Education</p>
+        <ul className={entryList}>
+          <li>
+            <p className={entryTitle}>M.S. in Computer Science</p>
+            <p className={entryMeta}>University of Tokyo</p>
+          </li>
+        </ul>
+      </section>
+
+      <section className={section} data-animate="section">
+        <p className={sectionLabel}>Publications</p>
+        <ul className={entryList}>
+          <li className={pubItem}>
+            <p className={pubTitle}>
+              <a
+                href="https://dl.acm.org/doi/abs/10.1145/3742413.3789076"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Understanding Reader Perception Shifts upon Disclosure of AI Authorship
+              </a>
+            </p>
+            <p className={pubVenue}>
+              IUI '26 — Proceedings of the 31st International Conference on
+              Intelligent User Interfaces
+            </p>
+          </li>
+        </ul>
+      </section>
+    </main>
+    </>
+  );
+};
