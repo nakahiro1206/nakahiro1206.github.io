@@ -12,7 +12,7 @@ export const useCatModelRenderer = (canvasEl: HTMLCanvasElement | null) => {
   useLive2DSetup();
   const { loadModelAndAssets } = useModelLoader();
 
-  useContainerScaling(canvasEl);
+  const { fitModel } = useContainerScaling(canvasEl);
 
   useEffect(() => {
     initializeModels();
@@ -24,7 +24,9 @@ export const useCatModelRenderer = (canvasEl: HTMLCanvasElement | null) => {
         currentModel.path,
         currentModel.modelName,
         canvasEl
-      );
+      ).then(() => {
+        void fitModel();
+      });
     }
-  }, [currentModel, canvasEl, loadModelAndAssets]);
+  }, [currentModel, canvasEl, loadModelAndAssets, fitModel]);
 };

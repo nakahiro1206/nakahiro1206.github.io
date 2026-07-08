@@ -7,8 +7,8 @@ export const widget = style({
   aspectRatio: "4 / 3",
   borderRadius: "8px",
   overflow: "hidden",
-  border: "1px solid #eeeeee",
-  background: "#fafafa",
+  border: "none",
+  background: "transparent",
 });
 
 export const canvasLayer = style({

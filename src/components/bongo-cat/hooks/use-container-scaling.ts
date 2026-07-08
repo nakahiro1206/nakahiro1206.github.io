@@ -15,12 +15,18 @@ export function useContainerScaling(canvasEl: HTMLCanvasElement | null) {
   const fitRef = useRef<() => void>(() => {});
 
   const fitModel = useCallback(async () => {
-    if (!live2d?.model || !backgroundImage || !canvasEl) return;
+    if (!live2d?.model || !canvasEl) return;
     const container = canvasEl.parentElement;
     if (!container) return;
 
+    // Read the store directly instead of using the `backgroundImage` closed
+    // over above: callers may invoke this right after a model load resolves,
+    // before this hook has re-rendered with the freshly set value.
+    const currentBackgroundImage = useCatStore.getState().backgroundImage;
+    if (!currentBackgroundImage) return;
+
     try {
-      const { width, height } = await getImageSize(backgroundImage);
+      const { width, height } = await getImageSize(currentBackgroundImage);
       const { clientWidth, clientHeight } = container;
       if (!clientWidth || !clientHeight) return;
 
@@ -33,7 +39,7 @@ export function useContainerScaling(canvasEl: HTMLCanvasElement | null) {
     } catch (error) {
       console.error(`Model fit failed: ${String(error)}`);
     }
-  }, [live2d, backgroundImage, canvasEl]);
+  }, [live2d, canvasEl]);
 
   fitRef.current = fitModel;
 
@@ -54,4 +60,6 @@ export function useContainerScaling(canvasEl: HTMLCanvasElement | null) {
     observer.observe(container);
     return () => observer.disconnect();
   }, [canvasEl]);
+
+  return { fitModel };
 }
