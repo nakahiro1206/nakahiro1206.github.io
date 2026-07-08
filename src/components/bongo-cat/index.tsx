@@ -77,9 +77,8 @@ export const BongoCat = () => {
     <section className={section} data-animate="section" ref={sectionRef}>
       <p className={sectionLabel}>Hobby Projects</p>
       <p className={bodyText}>
-        Bongo Cat — a Live2D desktop pet whose paws react to your keystrokes
-        and whose eyes follow your cursor. Originally a Tauri app; this is the
-        rendering core running straight in the browser.
+        Bongo Cat — a Live2D pet whose paws react to your keystrokes and mouse position,
+        and whose eyes follow your cursor. This widget supports cross-tab communication, so you can open multiple windows and have the cat synchronize its reactions across them.
       </p>
       <p className={hint}>
         Inspired by{" "}

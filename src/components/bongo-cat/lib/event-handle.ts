@@ -36,19 +36,46 @@ interface Live2DEventBus {
   ): () => void;
 }
 
+// Every open tab/window on the page shares this channel name, so whichever
+// one is actively focused and capturing real input relays its events to
+// all the others.
+const BROADCAST_CHANNEL_NAME = "bongo-cat:live2d-events";
+
+function createBroadcastChannel(): BroadcastChannel | null {
+  if (typeof window === "undefined" || typeof BroadcastChannel === "undefined") {
+    return null;
+  }
+  // Persisted on `window` for the same reason as the bus itself — HMR must
+  // not spawn a second channel, since a second local instance would receive
+  // (and thus double-apply) this window's own broadcasts.
+  if (window.__bongoCatBroadcastChannel) return window.__bongoCatBroadcastChannel;
+  const channel = new BroadcastChannel(BROADCAST_CHANNEL_NAME);
+  window.__bongoCatBroadcastChannel = channel;
+  return channel;
+}
+
 class LocalLive2DEventBusImpl implements Live2DEventBus {
   private readonly handlers = new Map<Live2DEventType, Set<AnyHandler>>();
   private readonly queue: Live2DEvent[] = [];
   private draining = false;
+  private readonly channel: BroadcastChannel | null;
+
+  constructor() {
+    this.channel = createBroadcastChannel();
+    this.channel?.addEventListener("message", (message: MessageEvent<Live2DEvent>) => {
+      this.dispatch(message.data);
+    });
+  }
 
   /**
-   * Events are always processed in emission order — if a handler emits
-   * additional events they are appended to the tail of the current drain
-   * pass, not processed recursively, so no stack overflow is possible.
+   * Applies the event to local handlers and relays it to every other
+   * window/tab via BroadcastChannel. Call this for events captured in this
+   * window (real input, UI triggers) — not for events received from the
+   * channel, or they'd bounce back out and loop forever.
    */
   emit(event: Live2DEvent): void {
-    this.queue.push(event);
-    if (!this.draining) this.drain();
+    this.dispatch(event);
+    this.channel?.postMessage(event);
   }
 
   on<T extends Live2DEventType>(
@@ -59,6 +86,16 @@ class LocalLive2DEventBusImpl implements Live2DEventBus {
     const set = this.handlers.get(type)!;
     set.add(handler as AnyHandler);
     return () => set.delete(handler as AnyHandler);
+  }
+
+  /**
+   * Events are always processed in emission order — if a handler emits
+   * additional events they are appended to the tail of the current drain
+   * pass, not processed recursively, so no stack overflow is possible.
+   */
+  private dispatch(event: Live2DEvent): void {
+    this.queue.push(event);
+    if (!this.draining) this.drain();
   }
 
   private drain(): void {
@@ -78,6 +115,7 @@ class LocalLive2DEventBusImpl implements Live2DEventBus {
 declare global {
   interface Window {
     __bongoCatEventBus?: LocalLive2DEventBusImpl;
+    __bongoCatBroadcastChannel?: BroadcastChannel;
   }
 }
 
