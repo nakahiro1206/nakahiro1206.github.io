@@ -140,6 +140,23 @@ export const App = () => {
           </ul>
         </section>
 
+        <section className={section} data-animate="section">
+          <p className={sectionLabel}>Projects</p>
+          <ul className={entryList}>
+            <li>
+              <p className={entryTitle}>
+                <a className={socialLink} href="#observatory">
+                  Interaction Observatory →
+                </a>
+              </p>
+              <p className={entryMeta}>
+                Rust/WASM multi-agent simulation lab — belief convergence under
+                different communication protocols
+              </p>
+            </li>
+          </ul>
+        </section>
+
         <Publications />
         <Skills />
         <BongoCat />
