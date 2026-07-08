@@ -86,3 +86,4 @@ export const socialLink = style({
     opacity: 0.6,
   },
 });
+
