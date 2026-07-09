@@ -106,6 +106,15 @@ export const App = () => {
             >
               <LinkedinOriginal size="20px" />
             </a>
+            <a
+              className={socialLink}
+              href="https://orcid.org/0009-0001-9944-3754"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="ORCID"
+            >
+              <img src="/orcid-logo.png" alt="ORCID" width={20} height={20} />
+            </a>
           </div>
         </header>
 
@@ -136,6 +145,16 @@ export const App = () => {
             <li>
               <p className={entryTitle}>M.S. in Computer Science</p>
               <p className={entryMeta}>University of Tokyo</p>
+            </li>
+          </ul>
+        </section>
+
+        <section className={section} data-animate="section">
+          <p className={sectionLabel}>Peer Review</p>
+          <ul className={entryList}>
+            <li>
+              <p className={entryTitle}>Reviewer — Ethics and Behavior</p>
+              <p className={entryMeta}>2026</p>
             </li>
           </ul>
         </section>
