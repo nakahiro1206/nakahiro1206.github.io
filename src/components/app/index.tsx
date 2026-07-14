@@ -22,6 +22,7 @@ import GithubOriginal from "@devicon/react/github/original";
 import LinkedinOriginal from "@devicon/react/linkedin/plain";
 import { Publications } from "@/components/publications";
 import { BongoCat } from "@/components/bongo-cat";
+import { RetrievalLab } from "@/components/retrieval-lab";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -162,6 +163,7 @@ export const App = () => {
         <Publications />
         <Skills />
         <BongoCat />
+        <RetrievalLab />
       </main>
     </>
   );
