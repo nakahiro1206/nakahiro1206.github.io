@@ -58,3 +58,23 @@ export const pubFigureImg = style({
   width: "100%",
   height: "auto",
 });
+
+export const pubLinks = style({
+  marginTop: "12px",
+});
+
+export const pubSlideLink = style({
+  background: "none",
+  border: "none",
+  padding: 0,
+  fontFamily: "inherit",
+  fontSize: "13px",
+  fontWeight: 500,
+  color: "#111111",
+  textDecoration: "underline",
+  textUnderlineOffset: "2px",
+  cursor: "pointer",
+  ":hover": {
+    opacity: 0.6,
+  },
+});
