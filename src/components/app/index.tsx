@@ -21,12 +21,22 @@ import { Skills } from "@/components/skills";
 import GithubOriginal from "@devicon/react/github/original";
 import LinkedinOriginal from "@devicon/react/linkedin/plain";
 import { Publications } from "@/components/publications";
-import { BongoCat } from "@/components/bongo-cat";
+import { HobbyEntryGate } from "@/components/hobby-entry-gate";
+import { registerFocusTarget, usePageStore } from "@/stores/page-store";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export const App = () => {
   const containerRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const navigateToHobby = usePageStore((state) => state.navigateToHobby);
+  const transitionPhase = usePageStore((state) => state.transitionPhase);
+  const isTransitioning = transitionPhase !== "idle";
+
+  useEffect(() => {
+    registerFocusTarget("main", headingRef.current);
+    return () => registerFocusTarget("main", null);
+  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -85,7 +95,9 @@ export const App = () => {
       <Scene />
       <main className={page} ref={containerRef}>
         <header className={header} data-animate="header">
-          <h1 className={name}>Hiroki Nakano</h1>
+          <h1 className={name} ref={headingRef} tabIndex={-1}>
+            Hiroki Nakano
+          </h1>
           <p className={subtitle}>HCI Researcher · University of Tokyo</p>
           <div className={socialLinks}>
             <a
@@ -160,8 +172,48 @@ export const App = () => {
         </section>
 
         <Publications />
+
+        <section className={section} data-animate="section">
+          <p className={sectionLabel}>Awards</p>
+          <ul className={entryList}>
+            <li>
+              <p className={entryTitle}>
+                Distinguished Project Award — UBISS 2025, 13th International UBI
+                Summer School
+              </p>
+              <p className={entryMeta}>
+                Sebastien Charroud, Hiroki Nakano, Hongyue Xu ·{" "}
+                <a
+                  href="https://ubicomp.oulu.fi/ubiss2025"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ubicomp.oulu.fi/ubiss2025
+                </a>
+              </p>
+            </li>
+            <li>
+              <p className={entryTitle}>
+                Outerport Special Award (250 USD) — Transpose Platform AI
+                Hackathon
+              </p>
+              <p className={entryMeta}>
+                Jul 2026 ·{" "}
+                <a
+                  href="https://www.linkedin.com/posts/kyoske_photos-are-up-thank-you-all-so-much-for-ugcPost-7480442182978404352-c7j_/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn post
+                </a>
+              </p>
+            </li>
+          </ul>
+        </section>
+
         <Skills />
-        <BongoCat />
+
+        <HobbyEntryGate onEnter={navigateToHobby} disabled={isTransitioning} />
       </main>
     </>
   );

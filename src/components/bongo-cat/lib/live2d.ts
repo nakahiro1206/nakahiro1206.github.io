@@ -28,6 +28,10 @@ class Live2d implements Live2DInstance {
     modelName: string,
     canvas: HTMLCanvasElement
   ) {
+    if (this.app && this.app.view !== canvas) {
+      this.destroy(true);
+    }
+
     if (!this.app) {
       this.mount(canvas);
     }
