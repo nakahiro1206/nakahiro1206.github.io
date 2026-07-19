@@ -5,11 +5,16 @@ export const container = style({
   flexDirection: "column",
   alignItems: "center",
   gap: "16px",
+  width: "100%",
+  maxWidth: "900px",
+  boxSizing: "border-box",
 });
 
 export const controls = style({
   display: "flex",
+  flexWrap: "wrap",
   alignItems: "center",
+  justifyContent: "center",
   gap: "16px",
 });
 
