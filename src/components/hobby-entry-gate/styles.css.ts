@@ -4,24 +4,6 @@ export const gate = style({
   outline: "none",
 });
 
-export const progressTrack = style({
-  width: "100%",
-  height: "2px",
-  background: "#eeeeee",
-  marginTop: "20px",
-  marginBottom: "16px",
-  overflow: "hidden",
-});
-
-export const progressBar = style({
-  width: "100%",
-  height: "100%",
-  background: "#555555",
-  transform: "scaleX(0)",
-  transformOrigin: "left center",
-  willChange: "transform",
-});
-
 export const enterButton = style({
   fontSize: "13px",
   fontWeight: 500,

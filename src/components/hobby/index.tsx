@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { registerFocusTarget, usePageStore } from "@/stores/page-store";
 import { BongoCat } from "@/components/bongo-cat";
+import { Seal } from "@/components/seal";
 import { page, backLink, content, eyebrow, heading } from "./styles.css";
 
 export const Hobby = () => {
@@ -31,6 +32,7 @@ export const Hobby = () => {
           </h1>
         </div>
         <BongoCat />
+        <Seal />
       </div>
     </main>
   );
