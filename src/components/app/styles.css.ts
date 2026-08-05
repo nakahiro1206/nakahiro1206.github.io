@@ -65,7 +65,7 @@ export const entryMeta = style({
 
 export const divider = style({
   border: "none",
-  borderTop: "1px solid #eeeeee",
+  borderTop: "1px solid #777777",
   marginBottom: "48px",
 });
 
