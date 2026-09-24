@@ -155,6 +155,10 @@ export const App = () => {
           <p className={sectionLabel}>Education</p>
           <ul className={entryList}>
             <li>
+              <p className={entryTitle}>Ph.D. in Computer Science</p>
+              <p className={entryMeta}>University of Tokyo · Oct 2026 – Present</p>
+            </li>
+            <li>
               <p className={entryTitle}>M.S. in Computer Science</p>
               <p className={entryMeta}>University of Tokyo</p>
             </li>
@@ -174,8 +178,24 @@ export const App = () => {
         <Publications />
 
         <section className={section} data-animate="section">
-          <p className={sectionLabel}>Awards</p>
+          <p className={sectionLabel}>Awards & Fellowships</p>
           <ul className={entryList}>
+            <li>
+              <p className={entryTitle}>
+                SPRING GX Fellowship — Next-Generation Researcher Challenging
+                Research Program (JST)
+              </p>
+              <p className={entryMeta}>
+                University of Tokyo · Oct 2026 – Present ·{" "}
+                <a
+                  href="https://spring-gx.adm.s.u-tokyo.ac.jp/en/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  spring-gx.adm.s.u-tokyo.ac.jp
+                </a>
+              </p>
+            </li>
             <li>
               <p className={entryTitle}>
                 Distinguished Project Award — UBISS 2025, 13th International UBI
