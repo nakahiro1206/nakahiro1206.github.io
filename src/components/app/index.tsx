@@ -169,6 +169,10 @@ export const App = () => {
           <p className={sectionLabel}>Peer Review</p>
           <ul className={entryList}>
             <li>
+              <p className={entryTitle}>Reviewer — Behaviour &amp; Information Technology</p>
+              <p className={entryMeta}>2026</p>
+            </li>
+            <li>
               <p className={entryTitle}>Reviewer — Ethics and Behavior</p>
               <p className={entryMeta}>2026</p>
             </li>

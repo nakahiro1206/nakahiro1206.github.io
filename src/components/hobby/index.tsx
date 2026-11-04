@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { registerFocusTarget, usePageStore } from "@/stores/page-store";
 import { BongoCat } from "@/components/bongo-cat";
 import { Seal } from "@/components/seal";
-import { DotconfigTree } from "@/components/dotconfig-tree";
 import { page, backLink, content, eyebrow, heading } from "./styles.css";
 
 export const Hobby = () => {
@@ -32,7 +31,6 @@ export const Hobby = () => {
             Hobbies and Experiments
           </h1>
         </div>
-        <DotconfigTree />
         <BongoCat />
         <Seal />
       </div>

@@ -104,7 +104,7 @@ class LocalLive2DEventBusImpl implements Live2DEventBus {
     while ((event = this.queue.shift())) {
       const set = this.handlers.get(event.type);
       if (set) {
-        for (const h of [...set]) h(event as never);
+        for (const h of set) h(event as never);
       }
     }
     this.draining = false;
